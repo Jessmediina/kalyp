@@ -1,17 +1,15 @@
 import { createApp } from 'vue'
 import './css/style.css'
+import 'primeicons/primeicons.css'
 import App from './App.vue'
+import reveal from './directives/reveal'
+import { useTheme } from './composables/useTheme'
 
-import PrimeVue from 'primevue/config'
-import Button from 'primevue/button'
-import'primeicons/primeicons.css'
+const { initTheme } = useTheme()
+initTheme()
 
 const app = createApp(App)
 
-app.use(PrimeVue)
-app.component('Button', Button)
+app.directive('reveal', reveal)
 
 app.mount('#app')
-
-
-
